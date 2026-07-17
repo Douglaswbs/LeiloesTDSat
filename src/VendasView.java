@@ -1,6 +1,6 @@
 
 
-
+// Criação da Classe Vendas descrito no btnVendas
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -88,5 +88,5 @@ public class VendasView extends javax.swing.JFrame {
     private javax.swing.JLabel lblTotalVendas;
     private javax.swing.JTable tabelaVendas;
     private javax.swing.JScrollPane jScrollPane1;
-    // End of variables declaration
+  
 }
