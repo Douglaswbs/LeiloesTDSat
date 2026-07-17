@@ -1,5 +1,6 @@
 
 import java.util.ArrayList;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /*
@@ -136,17 +137,41 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
-        String id = id_produto_venda.getText();
-        
+        String idTexto = id_produto_venda.getText().trim();
+
+    if (idTexto.isEmpty()) {
+        JOptionPane.showMessageDialog(this,
+            "Digite o ID do produto para vender.",
+            "Aviso",
+            JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    try {
+        int id = Integer.parseInt(idTexto);
         ProdutosDAO produtosdao = new ProdutosDAO();
-        
-        //produtosdao.venderProduto(Integer.parseInt(id));
-        listarProdutos();
+        produtosdao.venderProduto(id);  // ← descomente quando o DAO estiver pronto
+        id_produto_venda.setText("");   // limpa o campo após vender
+        listarProdutos();               // atualiza a tabela
+        JOptionPane.showMessageDialog(this, "Produto vendido com sucesso!");
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(this,
+            "ID inválido. Digite apenas números.",
+            "Erro",
+            JOptionPane.ERROR_MESSAGE);
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this,
+            "Erro ao vender produto: " + e.getMessage(),
+            "Erro",
+            JOptionPane.ERROR_MESSAGE);
+    }
+
     }//GEN-LAST:event_btnVenderActionPerformed
 
     private void btnVendasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVendasActionPerformed
-        //vendasVIEW vendas = new vendasVIEW(); 
-        //vendas.setVisible(true);
+        VendasView vendas = new VendasView();
+        vendas.setVisible(true);
+        vendas.setLocationRelativeTo(null);
     }//GEN-LAST:event_btnVendasActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
