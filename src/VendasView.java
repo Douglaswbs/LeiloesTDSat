@@ -1,6 +1,6 @@
 
 
-// Criação da Classe Vendas descrito no btnVendas
+// Criação de classe Vendas btnVendas
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
