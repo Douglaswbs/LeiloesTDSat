@@ -150,9 +150,9 @@ public class listagemVIEW extends javax.swing.JFrame {
     try {
         int id = Integer.parseInt(idTexto);
         ProdutosDAO produtosdao = new ProdutosDAO();
-        produtosdao.venderProduto(id);  // ← descomente quando o DAO estiver pronto
-        id_produto_venda.setText("");   // limpa o campo após vender
-        listarProdutos();               // atualiza a tabela
+        produtosdao.venderProduto(id);  
+        id_produto_venda.setText("");    
+        listarProdutos();               
         JOptionPane.showMessageDialog(this, "Produto vendido com sucesso!");
     } catch (NumberFormatException e) {
         JOptionPane.showMessageDialog(this,
