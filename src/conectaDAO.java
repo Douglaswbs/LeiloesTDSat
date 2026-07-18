@@ -11,6 +11,7 @@ public class conectaDAO {
             String usuario = "root";
             String senha = "Minhamaee10";
             conn = DriverManager.getConnection(url, usuario, senha);
+            System.out.println("Conectado com sucesso ao banco uc11");
             return conn;
         } catch (SQLException e) {
             throw new RuntimeException(
