@@ -64,7 +64,7 @@ public class VendasView extends javax.swing.JFrame {
                     modeloTabela.addRow(new Object[]{
                         produto.getId(),
                         produto.getNome(),
-                        String.format("R$ %.2f", produto.getValor()),
+                        String.format("R$ %.2f", (double) produto.getValor()),
                         produto.getStatus()
                     });
                     totalVendas += produto.getValor();
